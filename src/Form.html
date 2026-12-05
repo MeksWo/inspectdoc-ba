@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>InspectDoc BA • Berita Acara Inspeksi Fasilitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palet modern InspectDoc BA */
+      --primary: #0f766e;
+      --primary-hover: #0d5c56;
+      --primary-dark: #134e4a;
+      --primary-light: #f0fdfa;
+      --accent: #38bdf8;
+      --accent-red: #e11d48;
+      --bg-color: #f4f7f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --error-color: #ef4444;
+      --success-color: #10b981;
+      --radius: 16px;
+      --input-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .top-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-red) 100%);
+      width: 100%;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO BANNER MINIMALIST (Dengan Karakter 2D & 3 Menu di Dalamnya)
+       ═══════════════════════════════════════════════════ */
+    .hero-banner {
+      background: radial-gradient(circle at 85% 45%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+                  linear-gradient(135deg, #0f172a 0%, #134e4a 52%, #0f766e 100%);
+      border-radius: 18px;
+      margin-top: 18px;
+      margin-bottom: 22px;
+      padding: 24px 26px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -5px rgba(0, 77, 115, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Background Art Grid Geometris */
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-bg-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .circuit-line {
+      stroke: rgba(255, 255, 255, 0.18);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .circuit-pulse {
+      stroke: #34d399;
+      stroke-width: 2.2;
+      stroke-dasharray: 24 160;
+      animation: circuitFlow 4.5s linear infinite;
+      fill: none;
+    }
+    .circuit-pulse-alt {
+      stroke: #7dd3fc;
+      stroke-width: 1.8;
+      stroke-dasharray: 18 140;
+      animation: circuitFlowAlt 5.2s linear infinite;
+      fill: none;
+    }
+    @keyframes circuitFlow {
+      from { stroke-dashoffset: 184; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes circuitFlowAlt {
+      from { stroke-dashoffset: 158; }
+      to { stroke-dashoffset: 0; }
+    }
+    .circuit-node {
+      fill: #34d399;
+      animation: nodePulse 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes nodePulse {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 0.95; transform: scale(1.15); }
+    }
+    
+    .hero-banner-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 16px 24px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text-col {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+      min-width: 0;
+    }
+
+    /* Badge Brand InspectDoc */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px 5px 7px;
+      border-radius: 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .brand-official-logo {
+      display: block;
+      height: 22px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .badge-separator {
+      width: 1px;
+      height: 13px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .badge-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .hero-title-yellow {
+      color: #5eead4;
+    }
+    .hero-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 16px 0;
+      font-weight: 500;
+    }
+
+    /* 3 Tombol Menu di Dalam Banner */
+    .hero-menu-actions {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-hero {
+      background: #ffffff;
+      color: #0f766e;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-hero:hover {
+      background: #f0f9ff;
+      color: #0d5c56;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .btn-hero:active {
+      transform: translateY(0);
+    }
+    .btn-hero-arsip {
+      background: #a7f3d0;
+      color: #064e3b;
+      border-color: #6ee7b7;
+    }
+    .btn-hero-arsip:hover {
+      background: #fef08a;
+      color: #022c22;
+    }
+    .btn-hero-danger:hover {
+      background: #fef2f2;
+      color: #ef4444;
+    }
+
+    /* Ilustrasi 2D Inspektor & Rack Sistem */
+    .hero-char-col {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
+      flex-shrink: 0;
+      width: 175px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-char-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: charFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes charFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .spark-sparkle {
+      animation: sparkleGlow 2.4s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    .spark-sparkle-sm {
+      animation: sparkleGlow 3s ease-in-out infinite alternate-reverse;
+      transform-origin: center;
+    }
+    @keyframes sparkleGlow {
+      0% { opacity: 0.3; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+    .check-badge-pulse {
+      animation: badgePulse 2s ease-in-out infinite alternate;
+      transform-origin: 87px 116px;
+    }
+    @keyframes badgePulse {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+    .led-r { fill: #ef4444; animation: blinkLedR 1.8s ease-in-out infinite alternate; }
+    .led-s { fill: #facc15; animation: blinkLedS 2.2s ease-in-out infinite alternate; }
+    .led-t { fill: #10b981; animation: blinkLedT 1.5s ease-in-out infinite alternate; }
+    @keyframes blinkLedR { 0% { opacity: 0.45; } 100% { opacity: 1; filter: drop-shadow(0 0 3px #ef4444); } }
+    @keyframes blinkLedS { 0% { opacity: 0.45; } 100% { opacity: 1; filter: drop-shadow(0 0 3px #facc15); } }
+    @keyframes blinkLedT { 0% { opacity: 0.45; } 100% { opacity: 1; filter: drop-shadow(0 0 3px #10b981); } }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+      padding: 30px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-color);
+      transition: box-shadow 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+    .form-control:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,162,233,0.18);
+    }
+    .error-input {
+      border-color: var(--error-color) !important;
+      background: #fef2f2 !important;
+    }
+    .error-msg {
+      color: var(--error-color);
+      font-size: 12.5px;
+      margin-top: 5px;
+      font-weight: 600;
+      display: none;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+    }
+    .input-group .form-control {
+      border-right: none;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      min-width: 0;
+    }
+    .input-group-addon {
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-left: none;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    /* Badges */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Signature */
+    .sig-container {
+      position: relative;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      overflow: hidden;
+      width: 100%;
+      height: 120px;
+      transition: border-color 0.2s;
+      touch-action: none !important;
+    }
+    .sig-container:hover {
+      border-color: #bfdbfe;
+    }
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none !important;
+      cursor: crosshair;
+    }
+    .btn-clear {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #fef2f2;
+      color: var(--error-color);
+      border: 1px solid #fecaca;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      z-index: 5;
+    }
+    .btn-clear:hover {
+      background: #fee2e2;
+    }
+
+    /* Tables */
+    .table-container {
+      margin-bottom: 20px;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .inspection-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .inspection-table th {
+      background: #f8fafc;
+      color: #334155;
+      text-align: left;
+      padding: 12px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--border-color);
+    }
+    .inspection-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    .inspection-table tr:last-child td {
+      border-bottom: none;
+    }
+    .inspection-table tr:hover td {
+      background: #f8fafc;
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+    .table-select, .table-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      box-sizing: border-box;
+      transition: all 0.2s;
+      min-height: 38px;
+    }
+    .table-select:focus, .table-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,162,233,0.18);
+    }
+
+    /* Accordion */
+    .accordion-section {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .accordion-header:hover {
+      background: var(--primary-hover);
+    }
+    .accordion-header span:first-child {
+      flex: 1;
+    }
+    .accordion-count {
+      background: rgba(255,255,255,0.25);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .accordion-chevron {
+      font-size: 12px;
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+    .accordion-header.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-body .table-container {
+      border-radius: 0;
+      margin-bottom: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       DOKUMENTASI FOTO LAPANGAN (KHUSUS ARSIP DIGITAL)
+       ═══════════════════════════════════════════════════ */
+    .photo-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-photo-action {
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      color: var(--primary-hover);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+    .btn-photo-action:hover {
+      background: var(--primary-light);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+    .photo-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .btn-clear-photos {
+      background: transparent;
+      color: var(--error-color);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .btn-clear-photos:hover {
+      text-decoration: underline;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .photo-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .photo-thumb-wrap {
+      width: 100%;
+      height: 120px;
+      background: #0f172a;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .btn-del-photo {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(239, 68, 68, 0.9);
+      color: #ffffff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .btn-del-photo:hover {
+      background: #dc2626;
+    }
+    .photo-caption-box {
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+    .photo-caption-input {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    /* Primary Submit Button */
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(0,162,233,0.22);
+      min-height: 50px;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 14px rgba(0,162,233,0.32);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Modals & Spinners */
+    .spinner-large {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      border: 3.5px solid #e2e8f0;
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 0.9s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .banner {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      border-radius: 100px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 10000;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      display: none;
+      animation: slideDown 0.3s ease;
+      white-space: nowrap;
+    }
+    @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 20px; opacity: 1; } }
+    .banner.error { background: var(--error-color); }
+    .banner.success { background: var(--success-color); }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15,23,42,0.6);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-content {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.12);
+      animation: scaleIn 0.25s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .text-center { text-align: center; }
+    .modal-content h3 { margin: 0 0 10px 0; color: #0f172a; font-size: 19px; font-weight: 700; }
+    .modal-content p { color: var(--text-muted); margin: 0 0 22px 0; line-height: 1.5; font-size: 14.5px; }
+    .doc-link {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      transition: all 0.2s;
+      border: 1px solid #bfdbfe;
+    }
+    .doc-link:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+    .hidden { display: none !important; }
+
+    /* FOOTER WATERMARK */
+    .app-footer {
+      background: linear-gradient(180deg, #134e4a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 32px 20px 38px 20px;
+      margin-top: 42px;
+      position: relative;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 -4px 16px rgba(0, 77, 115, 0.08);
+    }
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-project {
+      margin-bottom: 20px;
+    }
+    .footer-project-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ccfbf1;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .footer-project-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #5eead4;
+      letter-spacing: 0.03em;
+    }
+    .footer-divider {
+      width: 100%;
+      max-width: 440px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 auto 18px auto;
+    }
+    .footer-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .footer-created-by {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+    .footer-author {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       RESPONSIVE RULES (Mobile & Desktop)
+       ═══════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .container { padding: 0 12px; }
+
+      .hero-banner {
+        padding: 16px 14px;
+        margin-top: 14px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+      }
+      .hero-banner-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 12px 10px;
+        align-items: center;
+      }
+      .hero-text-col {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+      }
+      .hero-title {
+        font-size: 17px;
+        line-height: 1.25;
+      }
+      .hero-desc {
+        font-size: 12px;
+        margin-bottom: 0;
+      }
+      .hero-char-col {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        width: 110px;
+        height: 92px;
+      }
+      .brand-official-logo {
+        height: 19px;
+      }
+
+      /* 3 Tombol Menu di HP: Grid 3 Kolom Rapi */
+      .hero-menu-actions {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+      }
+      .btn-hero {
+        padding: 8px 4px;
+        font-size: 11.5px;
+        justify-content: center;
+        min-height: 38px;
+        gap: 5px;
+      }
+
+      .card { padding: 20px 16px; margin-bottom: 16px; border-radius: 14px; }
+      .card-title { font-size: 16px; margin-bottom: 16px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 14px; }
+      .grid-2.hasil-ukur-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .form-control { font-size: 16px; /* Mencegah auto-zoom paksa di iOS Safari */ }
+
+      /* Mobile Table Cards */
+      .table-container { overflow-x: unset; background: transparent; border-radius: 0; }
+      .inspection-table { width: 100%; display: block; }
+      .inspection-table tbody, .inspection-table tr, .inspection-table thead { display: block; }
+      .inspection-table thead tr:nth-child(2) { display: none; }
+      .inspection-table thead tr:first-child { display: none; }
+
+      .inspection-table tr.data-row {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      }
+      .inspection-table td[data-label="item"] {
+        display: block;
+        background: #f0f9ff;
+        border-bottom: 1px solid var(--border-color);
+        padding: 10px 14px;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--primary-hover);
+      }
+      .inspection-table td[data-label="item"] input.table-input {
+        border: 1px solid #bfdbfe;
+        background: #ffffff;
+        padding: 6px 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--primary-hover);
+        border-radius: 6px;
+      }
+      .td-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .td-full {
+        padding: 0 14px 12px 14px;
+      }
+      .td-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 5px;
+      }
+      .table-select, .table-input { font-size: 15px; padding: 9px 10px; min-height: 42px; }
+      .inspection-table td[data-label="peralatan"],
+      .inspection-table td[data-label="kondisi"],
+      .inspection-table td[data-label="spesifikasi"],
+      .inspection-table td[data-label="catatan"] { display: none; }
+      .mobile-card-fields { display: block; }
+
+      .accordion-body { display: none; border-top: 1px solid var(--border-color); }
+      .accordion-body.open { display: block; }
+
+      .photo-btn-group { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+
+      .app-footer { padding: 26px 16px 32px 16px; margin-top: 32px; }
+      .footer-project-title { font-size: 11.5px; }
+      .footer-author { font-size: 13px; }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-card-fields { display: none; }
+      .accordion-body { display: block !important; }
+      .accordion-chevron { display: none; }
+      .accordion-count { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-accent"></div>
+<div class="banner" id="banner">Pemberitahuan Sistem</div>
+
+<div class="container">
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO BANNER MINIMALIST (Dengan Karakter 2D & 3 Menu di Dalamnya)
+       ═══════════════════════════════════════════════════ -->
+  <div class="hero-banner">
+    <!-- Background Art Grid Operasional -->
+    <div class="hero-bg-art" aria-hidden="true">
+      <svg class="hero-bg-svg" viewBox="0 0 820 180" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g opacity="0.14" stroke="#ffffff" stroke-width="1.2">
+          <line x1="0" y1="45" x2="820" y2="45" stroke-dasharray="4 6"/>
+          <line x1="0" y1="115" x2="820" y2="115" stroke-dasharray="4 6"/>
+          <line x1="220" y1="0" x2="220" y2="180" stroke-dasharray="4 6"/>
+          <line x1="520" y1="0" x2="520" y2="180" stroke-dasharray="4 6"/>
+        </g>
+        <path class="circuit-line" d="M -20 145 H 280 L 320 168 H 840" />
+        <path class="circuit-pulse" d="M -20 145 H 280 L 320 168 H 840" />
+        <path class="circuit-line" d="M 115 0 V 42 L 140 68 H 430" />
+        <path class="circuit-pulse-alt" d="M 115 0 V 42 L 140 68 H 430" />
+        <circle class="circuit-node" cx="280" cy="145" r="3.5" />
+        <circle class="circuit-node" cx="320" cy="168" r="3.5" />
+        <circle class="circuit-node" cx="140" cy="68" r="3" />
+        <circle class="circuit-node" cx="430" cy="68" r="3.5" />
+      </svg>
+    </div>
+
+    <div class="hero-banner-inner">
+      <div class="hero-text-col">
+        <!-- Badge Brand InspectDoc -->
+        <div class="hero-badge">
+          <svg class="brand-official-logo" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="28" rx="7" fill="#10b981"/>
+            <path d="M11 10.5H25M11 16H20M11 21.5H16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M20.5 20.5L23 23L27.5 18" stroke="#fef08a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="badge-separator"></span>
+          <span class="badge-sub">INSPECTDOC FIELD AUDIT</span>
+        </div>
+        <h1 class="hero-title">Berita Acara Inspeksi<br><span class="hero-title-yellow">Fasilitas &amp; Peralatan Ops</span></h1>
+        <p class="hero-desc">Sistem pengisian formulir pemeriksaan digital resmi &amp; terpadu.</p>
+      </div>
+
+      <!-- Karakter 2D Inspektor & Rack Sistem -->
+      <div class="hero-char-col">
+        <svg class="hero-char-svg" viewBox="0 0 175 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="88" cy="72" r="62" fill="rgba(255, 255, 255, 0.12)" />
+          <ellipse cx="88" cy="140" rx="60" ry="4.5" fill="#000000" opacity="0.14" />
+          <g class="rack-unit">
+            <rect x="8" y="56" width="54" height="80" rx="5" fill="#0f2942" stroke="#38bdf8" stroke-width="1.4" />
+            <rect x="13" y="64" width="44" height="16" rx="2.5" fill="#1e3a5f" />
+            <rect x="13" y="84" width="44" height="16" rx="2.5" fill="#1e3a5f" />
+            <rect x="13" y="104" width="44" height="16" rx="2.5" fill="#1e3a5f" />
+            <line x1="18" y1="72" x2="36" y2="72" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+            <line x1="18" y1="92" x2="36" y2="92" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+            <line x1="18" y1="112" x2="36" y2="112" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+            <circle class="led-t" cx="49" cy="72" r="2.6" />
+            <circle class="led-s" cx="49" cy="92" r="2.6" />
+            <circle class="led-t" cx="49" cy="112" r="2.6" />
+            <circle cx="35" cy="128" r="2.5" fill="#38bdf8"/>
+          </g>
+          <g class="inspector-char">
+            <path d="M82 80 C82 72, 89 70, 99 70 L125 70 C135 70, 142 72, 142 80 L142 135 C142 137, 139 138, 137 138 L87 138 C85 138, 82 137, 82 135 Z" fill="#0f766e" />
+            <path d="M87 80 L137 80 L134 116 L90 116 Z" fill="#14b8a6" />
+            <line x1="87" y1="97" x2="137" y2="97" stroke="#ffffff" stroke-width="3" opacity="0.9" />
+            <polygon points="112,70 105,78 112,83 119,78" fill="#ffffff" />
+            <rect x="66" y="86" width="32" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+            <rect x="76" y="83" width="12" height="5" rx="1.5" fill="#64748b" />
+            <line x1="72" y1="94" x2="90" y2="94" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="72" y1="100" x2="86" y2="100" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="72" y1="106" x2="92" y2="106" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <circle class="check-badge-pulse" cx="87" cy="116" r="5.5" fill="#10b981" />
+            <path d="M84.5 116 L86.5 118 L89.5 114.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="80" cy="122" r="4.5" fill="#fed7aa" />
+            <circle cx="143" cy="103" r="4.5" fill="#fed7aa" />
+            <rect x="108" y="60" width="8" height="12" fill="#fed7aa" />
+            <circle cx="112" cy="52" r="15" fill="#fed7aa" />
+            <path d="M100 48 C100 43, 107 40, 115 40 C122 40, 124 43, 124 48 Z" fill="#334155" />
+            <circle cx="107" cy="51" r="1.6" fill="#1e293b" />
+            <circle cx="117" cy="51" r="1.6" fill="#1e293b" />
+            <path d="M109 57 Q112 60 115 57" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            <circle cx="97" cy="52" r="2.8" fill="#fed7aa" />
+            <circle cx="127" cy="52" r="2.8" fill="#fed7aa" />
+            <path d="M95 44 C95 29, 129 29, 129 44 Z" fill="#ffffff" />
+            <path d="M91 43 H133 C134 43, 134 45, 133 46 H91 C90 45, 90 43, 91 43 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.6" />
+            <circle cx="112" cy="36" r="3.2" fill="#10b981" />
+          </g>
+          <path class="spark-sparkle" d="M158 38 L160 32 L162 38 L168 40 L162 42 L160 48 L158 42 L152 40 Z" fill="#a7f3d0" opacity="0.9" />
+          <path class="spark-sparkle-sm" d="M54 36 L55.5 31 L57 36 L62 37.5 L57 39 L55.5 44 L54 39 L49 37.5 Z" fill="#7dd3fc" opacity="0.85" />
+        </svg>
+      </div>
+
+      <!-- 3 Tombol Menu di Dalam Banner -->
+      <div class="hero-menu-actions" id="formActions">
+        <button type="button" class="btn-hero btn-hero-arsip" onclick="openArchive()" title="Lihat Direktori Arsip Dokumen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Lihat Arsip</span>
+        </button>
+        <button type="button" class="btn-hero" onclick="resetForm()" title="Atur Ulang Isian Formulir">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span>Reset Form</span>
+        </button>
+        <button type="button" class="btn-hero btn-hero-danger" onclick="clearDraft()" title="Hapus Konsep Draft">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span>Hapus Draft</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form id="mainForm">
+    <!-- Tanggal Pemeriksaan -->
+    <div class="card">
+      <div class="card-title">Tanggal Pemeriksaan</div>
+      <div class="form-group">
+        <label for="tanggalInput">Pilih Tanggal <span style="color:var(--error-color)">*</span></label>
+        <input type="date" id="tanggalInput" name="tanggalInput" class="form-control" required>
+        <div class="error-msg" id="err-tanggal">Tanggal harus diisi</div>
+      </div>
+      <div class="badges" id="dateBadges">
+        <div class="badge" id="badge-hari">Hari: -</div>
+        <div class="badge" id="badge-tanggal">Tanggal: -</div>
+        <div class="badge" id="badge-bulan">Bulan: -</div>
+        <div class="badge" id="badge-tahun">Tahun: -</div>
+        <div class="badge" id="badge-terbilang">Terbilang: -</div>
+      </div>
+      <input type="hidden" name="hari" id="in_hari">
+      <input type="hidden" name="tanggal" id="in_tanggal">
+      <input type="hidden" name="bulan" id="in_bulan">
+      <input type="hidden" name="tahun" id="in_tahun">
+      <input type="hidden" name="terbilang" id="in_terbilang">
+    </div>
+
+    <!-- Section I: Data Klien & Lokasi -->
+    <div class="card">
+      <div class="card-title">I. Data Klien &amp; Lokasi</div>
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label for="namaPerusahaan">Nama Perusahaan / Instansi <span style="color:var(--error-color)">*</span></label>
+            <input type="text" id="namaPerusahaan" name="namaPerusahaan" class="form-control" placeholder="Contoh: PT Nusantara Logistik">
+            <div class="error-msg" id="err-namaPerusahaan">Nama Perusahaan atau Nama PIC harus diisi</div>
+          </div>
+          <div class="form-group">
+            <label for="namaPic">Nama PIC Lapangan <span style="color:var(--error-color)">*</span></label>
+            <input type="text" id="namaPic" name="namaPic" class="form-control" placeholder="Nama penanggung jawab lokasi">
+          </div>
+          <div class="form-group">
+            <label for="alamatTerdaftar">Alamat Terdaftar</label>
+            <textarea id="alamatTerdaftar" name="alamatTerdaftar" class="form-control" placeholder="Alamat kantor / kontrak..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="alamatOperasional">Alamat Operasional</label>
+            <textarea id="alamatOperasional" name="alamatOperasional" class="form-control" placeholder="Alamat lokasi inspeksi..."></textarea>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label for="idLokasi">ID Lokasi / Kontrak <span style="color:var(--error-color)">*</span></label>
+            <input type="text" id="idLokasi" name="idLokasi" class="form-control" placeholder="Contoh: LOC-JKT-042" required>
+            <div class="error-msg" id="err-idLokasi">ID Lokasi harus diisi</div>
+          </div>
+          <div class="form-group">
+            <label for="kategoriLayanan">Kategori Layanan</label>
+            <input type="text" id="kategoriLayanan" name="kategoriLayanan" class="form-control" placeholder="Contoh: Enterprise Managed Facility">
+          </div>
+          <div class="form-group">
+            <label for="sektorPenggunaan">Sektor / Penggunaan</label>
+            <input type="text" id="sektorPenggunaan" name="sektorPenggunaan" class="form-control" placeholder="Gudang / Perkantoran / Data Center">
+          </div>
+          <div class="form-group">
+            <label for="kodeReferensi">Kode Referensi Aset</label>
+            <input type="text" id="kodeReferensi" name="kodeReferensi" class="form-control" placeholder="Contoh: AST-2026-088">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section II: Data Fasilitas & Sistem -->
+    <div class="card">
+      <div class="card-title">II. Data Fasilitas &amp; Sistem</div>
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label for="zonaArea">Zona / Area Gedung</label>
+            <input type="text" id="zonaArea" name="zonaArea" class="form-control" placeholder="Contoh: Gedung A - Zona Utama">
+          </div>
+          <div class="form-group">
+            <label for="kodeRuang">Kode Unit / Ruang</label>
+            <input type="text" id="kodeRuang" name="kodeRuang" class="form-control" placeholder="Contoh: ROOM-CTRL-01">
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label for="kapasitasOperasional">Kapasitas Operasional</label>
+            <input type="text" id="kapasitasOperasional" name="kapasitasOperasional" class="form-control" placeholder="Contoh: Standar Tier-2 / 24x7">
+          </div>
+          <div class="form-group">
+            <label for="tipeSistem">Tipe Sistem</label>
+            <input type="text" id="tipeSistem" name="tipeSistem" class="form-control" placeholder="Contoh: HVAC + Sensor Terpadu">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Pemeriksaan -->
+    <div class="card">
+      <div class="card-title">Tabel Pemeriksaan Peralatan</div>
+
+      <!-- 1. Sistem Utama -->
+      <div class="accordion-section">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+          <span>1. Sistem Utama &amp; Infrastruktur</span>
+          <span class="accordion-count" id="count-sistem"></span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="table-container">
+            <table class="inspection-table">
+              <thead>
+                <tr><th colspan="5">1. Sistem Utama &amp; Infrastruktur</th></tr>
+                <tr>
+                  <th width="20%">Item</th>
+                  <th width="15%">Peralatan</th>
+                  <th width="15%">Kondisi</th>
+                  <th width="25%">Spesifikasi/Ukuran</th>
+                  <th width="25%">Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sistem"><!-- Rendered by JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Peralatan Area -->
+      <div class="accordion-section">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+          <span>2. Peralatan Area Kerja &amp; Keamanan</span>
+          <span class="accordion-count" id="count-area"></span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="table-container">
+            <table class="inspection-table">
+              <thead>
+                <tr><th colspan="5">2. Peralatan Area Kerja &amp; Keamanan</th></tr>
+                <tr>
+                  <th width="20%">Item</th>
+                  <th width="15%">Peralatan</th>
+                  <th width="15%">Kondisi</th>
+                  <th width="25%">Spesifikasi/Ukuran</th>
+                  <th width="25%">Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-area"><!-- Rendered by JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peralatan Lainnya -->
+      <div class="accordion-section">
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+          <span>Peralatan Lainnya</span>
+          <span class="accordion-count" id="count-lainnya"></span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="table-container">
+            <table class="inspection-table">
+              <thead>
+                <tr><th colspan="5">Peralatan Lainnya</th></tr>
+                <tr>
+                  <th width="20%">Nama Peralatan</th>
+                  <th width="15%">Peralatan</th>
+                  <th width="15%">Kondisi</th>
+                  <th width="25%">Spesifikasi/Ukuran</th>
+                  <th width="25%">Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-peralatan-lainnya"><!-- Rendered by JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="form-group">
+          <label for="tanggalPemeliharaan">Tanggal Pemeliharaan Terakhir</label>
+          <input type="text" id="tanggalPemeliharaan" name="tanggalPemeliharaan" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="peralatanDirawat">Peralatan Yang Dipelihara</label>
+          <input type="text" id="peralatanDirawat" name="peralatanDirawat" class="form-control">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section III: Hasil Pengukuran -->
+    <div class="card">
+      <div class="card-title">III. Hasil Pengukuran &amp; Audit Kinerja</div>
+      <h4 style="margin: 0 0 14px 0; color: #0f172a; font-size: 15px;">Pengukuran Suhu &amp; Kelembapan Area Utama</h4>
+      <div class="grid-2 hasil-ukur-grid" style="margin-bottom: 24px;">
+        <div>
+          <div class="form-group"><label>Suhu Zona 1</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_T1" class="form-control"><span class="input-group-addon">&deg;C</span></div></div>
+          <div class="form-group"><label>Suhu Zona 2</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_T2" class="form-control"><span class="input-group-addon">&deg;C</span></div></div>
+          <div class="form-group"><label>Suhu Zona 3</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_T3" class="form-control"><span class="input-group-addon">&deg;C</span></div></div>
+        </div>
+        <div>
+          <div class="form-group"><label>Kelembapan 1</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_H1" class="form-control"><span class="input-group-addon">%</span></div></div>
+          <div class="form-group"><label>Kelembapan 2</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_H2" class="form-control"><span class="input-group-addon">%</span></div></div>
+          <div class="form-group"><label>Kelembapan 3</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurLingkungan_H3" class="form-control"><span class="input-group-addon">%</span></div></div>
+        </div>
+      </div>
+
+      <h4 style="margin: 0 0 14px 0; color: #0f172a; font-size: 15px;">Pengukuran Tekanan &amp; Aliran Sistem</h4>
+      <div class="grid-2 hasil-ukur-grid" style="margin-bottom: 24px;">
+        <div>
+          <div class="form-group"><label>Tekanan Unit 1</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_P1" class="form-control"><span class="input-group-addon">Bar</span></div></div>
+          <div class="form-group"><label>Tekanan Unit 2</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_P2" class="form-control"><span class="input-group-addon">Bar</span></div></div>
+          <div class="form-group"><label>Tekanan Unit 3</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_P3" class="form-control"><span class="input-group-addon">Bar</span></div></div>
+        </div>
+        <div>
+          <div class="form-group"><label>Aliran Unit 1</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_F1" class="form-control"><span class="input-group-addon">L/m</span></div></div>
+          <div class="form-group"><label>Aliran Unit 2</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_F2" class="form-control"><span class="input-group-addon">L/m</span></div></div>
+          <div class="form-group"><label>Aliran Unit 3</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurSistem_F3" class="form-control"><span class="input-group-addon">L/m</span></div></div>
+        </div>
+      </div>
+
+      <h4 style="margin: 0 0 14px 0; color: #0f172a; font-size: 15px;">Utilisasi &amp; Beban Operasional Sistem</h4>
+      <div class="grid-2 hasil-ukur-grid">
+        <div>
+          <div class="form-group"><label>Modul A</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurBeban_Z1" class="form-control"><span class="input-group-addon">%</span></div></div>
+          <div class="form-group"><label>Modul B</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurBeban_Z2" class="form-control"><span class="input-group-addon">%</span></div></div>
+        </div>
+        <div>
+          <div class="form-group"><label>Modul C</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurBeban_Z3" class="form-control"><span class="input-group-addon">%</span></div></div>
+          <div class="form-group"><label>Cadangan</label><div class="input-group"><input type="text" inputmode="decimal" name="ukurBeban_Z4" class="form-control"><span class="input-group-addon">%</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catatan -->
+    <div class="card">
+      <div class="card-title">Catatan</div>
+      <div class="form-group">
+        <textarea id="catatan" name="catatan" class="form-control" placeholder="Masukkan catatan/informasi yang perlu disampaikan..."></textarea>
+      </div>
+    </div>
+
+    <!-- Dokumentasi Foto Lapangan (Khusus Arsip Digital) -->
+    <div class="card">
+      <div class="card-title">Dokumentasi Foto Lapangan</div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+        Foto tersimpan di Google Drive untuk arsip digital dan <strong>tidak dicetak</strong> pada dokumen fisik Berita Acara PDF.
+      </p>
+
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+      <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;">
+
+      <div class="photo-btn-group">
+        <button type="button" class="btn-photo-action" onclick="document.getElementById('cameraInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <span>Ambil Foto Langsung (Kamera)</span>
+        </button>
+        <button type="button" class="btn-photo-action" onclick="document.getElementById('galleryInput').click()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Pilih Foto dari Galeri</span>
+        </button>
+      </div>
+
+      <div id="photoCounter" class="photo-counter" style="display:none;">
+        <span id="photoCountText">0 Foto tersimpan</span>
+        <button type="button" class="btn-clear-photos" onclick="clearAllPhotos()">Hapus Semua Foto</button>
+      </div>
+
+      <div class="photo-grid" id="photoPreviewGrid"></div>
+    </div>
+
+    <!-- Tanda Tangan -->
+    <div class="card">
+      <div class="card-title">Tanda Tangan</div>
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label for="namaPemilik">Nama PIC / Perwakilan Lokasi</label>
+            <input type="text" id="namaPemilik" name="namaPemilik" class="form-control" style="margin-bottom:12px;">
+            <label>Tanda Tangan Digital (Opsional)</label>
+            <div class="sig-container">
+              <canvas id="sig-pemilik" class="sig-canvas"></canvas>
+              <button type="button" class="btn-clear" onclick="clearSignature('sig-pemilik')">Hapus</button>
+            </div>
+            <input type="hidden" name="ttdPemilik" id="in_ttdpemilik">
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label for="lokasiDokumen">Lokasi</label>
+            <input type="text" id="lokasiDokumen" name="lokasiDokumen" class="form-control" value="Jakarta">
+          </div>
+          <div style="border-top:1px dashed #cbd5e1; margin:20px 0;"></div>
+          <div class="form-group">
+            <label for="namaPetugas1">Nama Inspektor 1</label>
+            <input type="text" id="namaPetugas1" name="namaPetugas1" class="form-control" style="margin-bottom:12px;">
+            <label for="nipPetugas1">ID Inspektor 1</label>
+            <input type="text" id="nipPetugas1" name="nipPetugas1" class="form-control" style="margin-bottom:12px;">
+            <label>Tanda Tangan Digital (Opsional)</label>
+            <div class="sig-container">
+              <canvas id="sig-petugas1" class="sig-canvas"></canvas>
+              <button type="button" class="btn-clear" onclick="clearSignature('sig-petugas1')">Hapus</button>
+            </div>
+            <input type="hidden" name="ttdPetugas1" id="in_ttdpetugas1">
+          </div>
+          <div style="border-top:1px dashed #cbd5e1; margin:20px 0;"></div>
+          <div class="form-group">
+            <label for="namaPetugas2">Nama Inspektor 2</label>
+            <input type="text" id="namaPetugas2" name="namaPetugas2" class="form-control" style="margin-bottom:12px;">
+            <label for="nipPetugas2">ID Inspektor 2</label>
+            <input type="text" id="nipPetugas2" name="nipPetugas2" class="form-control" style="margin-bottom:12px;">
+            <label>Tanda Tangan Digital (Opsional)</label>
+            <div class="sig-container">
+              <canvas id="sig-petugas2" class="sig-canvas"></canvas>
+              <button type="button" class="btn-clear" onclick="clearSignature('sig-petugas2')">Hapus</button>
+            </div>
+            <input type="hidden" name="ttdPetugas2" id="in_ttdpetugas2">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary" id="btnSubmit">
+      <span>Generate Dokumen</span>
+    </button>
+  </form>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER WATERMARK (Singkron dengan Warna Asli Web)
+     ═══════════════════════════════════════════════════ -->
+<footer class="app-footer">
+  <div class="footer-container">
+    <div class="footer-project">
+      <div class="footer-project-title">INSPECTDOC BA &bull; DIGITAL FACILITY INSPECTION &amp; ARCHIVE</div>
+      <div class="footer-project-sub">Field Audit Forms &amp; Automated PDF Generator</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-credit">
+      <div class="footer-created-by">OPEN-SOURCE PORTFOLIO PROJECT</div>
+      <div class="footer-author">Built by Apmaus &bull; github.com/MeksWo</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal Konfirmasi -->
+<div id="modalConfirm" class="modal-overlay hidden">
+  <div class="modal-content text-center">
+    <h3>Konfirmasi Dokumen</h3>
+    <p>Apakah Anda yakin data yang diisi sudah benar dan ingin membuat dokumen Berita Acara ini?</p>
+    <div style="display:flex; gap:12px; justify-content:center; margin-top:24px;">
+      <button type="button" class="btn-hero" style="margin:0; flex:1; justify-content:center;" onclick="document.getElementById('modalConfirm').classList.add('hidden')">Batal</button>
+      <button type="button" class="btn-primary" style="margin:0; flex:1; padding:12px; min-height:42px;" onclick="confirmSubmit()">Ya, Buat!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Loading -->
+<div id="modalLoading" class="modal-overlay hidden">
+  <div class="modal-content text-center">
+    <div class="spinner-large" style="margin: 0 auto 20px auto;"></div>
+    <h3>Memproses Dokumen...</h3>
+    <p>Mohon tunggu sebentar, dokumen sedang dibuat dan disimpan ke Google Drive.</p>
+  </div>
+</div>
+
+<!-- Modal Success -->
+<div id="modalSuccess" class="modal-overlay hidden">
+  <div class="modal-content text-center">
+    <div style="color: var(--success-color); margin-bottom: 16px;">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    </div>
+    <h3>Dokumen Berhasil Dibuat!</h3>
+    <p>Berita Acara Inspeksi Fasilitas &amp; Peralatan telah sukses dibuat.</p>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top: 24px;">
+      <a href="#" target="_blank" class="doc-link" id="modalDocLink" style="margin:0;">Buka Dokumen PDF</a>
+      <button type="button" class="btn-hero btn-hero-arsip" style="justify-content:center; min-height:44px;" onclick="openArchive()">Buka Halaman Arsip</button>
+      <button type="button" class="btn-hero" style="justify-content:center; min-height:44px;" onclick="closeSuccessModal()">Tutup & Kembali ke Form</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sistemUtamaItems = ['PANEL KONTROL UTAMA','UNIT PENDINGIN (HVAC)','SISTEM CADANGAN (UPS)','DETEKTOR ASAP & API','SISTEM SPRINKLER','POMPA AIR UTAMA','VENTILASI & EXHAUST','SISTEM PENCAHAYAAN','PANEL DISTRIBUSI AREA','JARINGAN KABEL DATA','SENSOR MONITORING'];
+  const peralatanAreaItems = ['AKSES PINTU / RFID','KAMERA CCTV','RACK SERVER & KOMUNIKASI','MODUL ROUTER & SWITCH','ALAT PEMADAM (APAR)','LAMPU DARURAT','JALUR EVAKUASI','INTERKOM / PAGING','PERANGKAT TERMINAL','MONITOR KONTROL','PATCH CORD & TRAY','BOX TERMINASI','PROTEKSI PERANGKAT','PENGUKUR SUHU & LEMBAP'];
+
+  function numberToWords(number) {
+    const units = ['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];
+    let res = '';
+    if (number < 12) res = units[number];
+    else if (number < 20) res = numberToWords(number - 10) + ' Belas';
+    else if (number < 100) res = numberToWords(Math.floor(number / 10)) + ' Puluh ' + numberToWords(number % 10);
+    else if (number < 200) res = 'Seratus ' + numberToWords(number - 100);
+    else if (number < 1000) res = numberToWords(Math.floor(number / 100)) + ' Ratus ' + numberToWords(number % 100);
+    else if (number < 2000) res = 'Seribu ' + numberToWords(number - 1000);
+    else if (number < 1000000) res = numberToWords(Math.floor(number / 1000)) + ' Ribu ' + numberToWords(number % 1000);
+    return res.trim();
+  }
+
+  const form = document.getElementById('mainForm');
+  const tbodySistem = document.getElementById('tbody-sistem');
+  const tbodyArea = document.getElementById('tbody-area');
+  const tbodyPeralatanLainnya = document.getElementById('tbody-peralatan-lainnya');
+  const tanggalInput = document.getElementById('tanggalInput');
+  const banner = document.getElementById('banner');
+  let pendingPayload = null;
+
+  // ═══════════════════════════════════════════════════
+  // PENGELOLAAN FOTO DOKUMENTASI (Kamera & Galeri)
+  // ═══════════════════════════════════════════════════
+  let uploadedPhotos = [];
+  const cameraInput = document.getElementById('cameraInput');
+  const galleryInput = document.getElementById('galleryInput');
+  const photoPreviewGrid = document.getElementById('photoPreviewGrid');
+  const photoCounter = document.getElementById('photoCounter');
+  const photoCountText = document.getElementById('photoCountText');
+
+  function handleFilesSelected(files) {
+    const fileArray = Array.from(files || []);
+    if (!fileArray.length) return;
+
+    fileArray.forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      compressAndAddPhoto(file);
+    });
+  }
+
+  if (cameraInput) {
+    cameraInput.addEventListener('change', function(e) {
+      handleFilesSelected(e.target.files);
+      cameraInput.value = '';
+    });
+  }
+
+  if (galleryInput) {
+    galleryInput.addEventListener('change', function(e) {
+      handleFilesSelected(e.target.files);
+      galleryInput.value = '';
+    });
+  }
+
+  function compressAndAddPhoto(file) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        const maxDim = 1200;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        const approxSizeKb = Math.round((compressedDataUrl.length * 3 / 4) / 1024);
+
+        const photoObj = {
+          id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+          name: file.name,
+          data: compressedDataUrl,
+          sizeKb: approxSizeKb,
+          caption: ''
+        };
+
+        uploadedPhotos.push(photoObj);
+        renderPhotoPreviews();
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderPhotoPreviews() {
+    photoPreviewGrid.innerHTML = '';
+    if (uploadedPhotos.length > 0) {
+      photoCounter.style.display = 'flex';
+      photoCountText.textContent = `${uploadedPhotos.length} Foto dokumentasi tersimpan`;
+    } else {
+      photoCounter.style.display = 'none';
+    }
+
+    uploadedPhotos.forEach((photo, idx) => {
+      const itemEl = document.createElement('div');
+      itemEl.className = 'photo-card';
+      itemEl.innerHTML = `
+        <div class="photo-thumb-wrap">
+          <img src="${photo.data}" class="photo-thumb" alt="Foto ${idx + 1}">
+          <button type="button" class="btn-del-photo" onclick="removePhoto('${photo.id}')" title="Hapus">✕</button>
+        </div>
+        <div class="photo-caption-box">
+          <input type="text" class="photo-caption-input" placeholder="Keterangan foto (opsional)..." value="${photo.caption || ''}" oninput="updatePhotoCaption('${photo.id}', this.value)">
+        </div>
+      `;
+      photoPreviewGrid.appendChild(itemEl);
+    });
+  }
+
+  function removePhoto(id) {
+    uploadedPhotos = uploadedPhotos.filter(p => p.id !== id);
+    renderPhotoPreviews();
+  }
+
+  function clearAllPhotos() {
+    if (confirm('Apakah Anda yakin ingin menghapus seluruh foto?')) {
+      uploadedPhotos = [];
+      renderPhotoPreviews();
+    }
+  }
+
+  function updatePhotoCaption(id, val) {
+    const p = uploadedPhotos.find(item => item.id === id);
+    if (p) p.caption = val;
+  }
+
+  function createRowHtml(prefix, index, itemName = '', isCustom = false) {
+    const nameDisplay = isCustom
+      ? `<input type="text" name="${prefix}_${index}_nama" class="table-input" value="${itemName}" placeholder="Nama peralatan...">`
+      : `<div class="item-name">${itemName}</div><input type="hidden" name="${prefix}_${index}_nama" value="${itemName}">`;
+    return `
+      <tr class="data-row">
+        <td data-label="item">${nameDisplay}</td>
+        <td data-label="peralatan">
+          <select name="${prefix}_${index}_peralatan" class="table-select">
+            <option value="-" selected>-</option>
+            <option value="Ada">Ada</option>
+            <option value="Tidak Ada">Tidak Ada</option>
+          </select>
+        </td>
+        <td data-label="kondisi">
+          <select name="${prefix}_${index}_kondisi" class="table-select">
+            <option value="-" selected>-</option>
+            <option value="Baik">Baik</option>
+            <option value="Rusak">Rusak</option>
+          </select>
+        </td>
+        <td data-label="spesifikasi"><input type="text" name="${prefix}_${index}_spesifikasi" class="table-input" placeholder="Spesifikasi / Ukuran"></td>
+        <td data-label="catatan"><input type="text" name="${prefix}_${index}_catatan" class="table-input" placeholder="Catatan"></td>
+        <td class="mobile-card-fields" style="padding:0; border:none;">
+          <div class="td-grid">
+            <div>
+              <div class="td-label">Peralatan</div>
+              <select name="${prefix}_${index}_peralatan_m" class="table-select mobile-mirror" data-target="${prefix}_${index}_peralatan">
+                <option value="-" selected>-</option>
+                <option value="Ada">Ada</option>
+                <option value="Tidak Ada">Tidak Ada</option>
+              </select>
+            </div>
+            <div>
+              <div class="td-label">Kondisi</div>
+              <select name="${prefix}_${index}_kondisi_m" class="table-select mobile-mirror" data-target="${prefix}_${index}_kondisi">
+                <option value="-" selected>-</option>
+                <option value="Baik">Baik</option>
+                <option value="Rusak">Rusak</option>
+              </select>
+            </div>
+          </div>
+          <div class="td-full">
+            <div class="td-label">Spesifikasi / Ukuran</div>
+            <input type="text" class="table-input mobile-mirror" data-target="${prefix}_${index}_spesifikasi" placeholder="Spesifikasi / Ukuran">
+          </div>
+          <div class="td-full">
+            <div class="td-label">Catatan</div>
+            <input type="text" class="table-input mobile-mirror" data-target="${prefix}_${index}_catatan" placeholder="Catatan">
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  function initTables() {
+    tbodySistem.innerHTML = sistemUtamaItems.map((item, i) => createRowHtml('sistem', i, item)).join('');
+    tbodyArea.innerHTML = peralatanAreaItems.map((item, i) => createRowHtml('area', i, item)).join('');
+    let htmlLainnya = '';
+    for(let i=0; i<4; i++) { htmlLainnya += createRowHtml('lainnya', i, '', true); }
+    tbodyPeralatanLainnya.innerHTML = htmlLainnya;
+    document.querySelectorAll('.mobile-mirror').forEach(el => {
+      const targetName = el.dataset.target;
+      const realInput = form.elements[targetName];
+      if (!realInput) return;
+      el.addEventListener('input', () => { realInput.value = el.value; saveDraft(); });
+      el.addEventListener('change', () => { realInput.value = el.value; saveDraft(); });
+      realInput.addEventListener('input', () => { el.value = realInput.value; });
+      realInput.addEventListener('change', () => { el.value = realInput.value; });
+    });
+  }
+
+  tanggalInput.addEventListener('change', function() {
+    if(!this.value) return;
+    const d = new Date(this.value);
+    const hariArr = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const bulanArr = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const hari = hariArr[d.getDay()];
+    const tanggal = d.getDate().toString();
+    const bulan = bulanArr[d.getMonth()];
+    const tahun = d.getFullYear().toString();
+    const terbilang = numberToWords(parseInt(tahun));
+    document.getElementById('badge-hari').textContent = `Hari: ${hari}`;
+    document.getElementById('badge-tanggal').textContent = `Tanggal: ${tanggal}`;
+    document.getElementById('badge-bulan').textContent = `Bulan: ${bulan}`;
+    document.getElementById('badge-tahun').textContent = `Tahun: ${tahun}`;
+    document.getElementById('badge-terbilang').textContent = `Terbilang: ${terbilang}`;
+    document.getElementById('in_hari').value = hari;
+    document.getElementById('in_tanggal').value = tanggal;
+    document.getElementById('in_bulan').value = bulan;
+    document.getElementById('in_tahun').value = tahun;
+    document.getElementById('in_terbilang').value = terbilang;
+    saveDraft();
+  });
+
+  let saveTimeout;
+  function saveDraft() {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      delete data.ttdPemilik; delete data.ttdPetugas1; delete data.ttdPetugas2; delete data.fotos;
+      localStorage.setItem('inspectdoc_ba_draft', JSON.stringify(data));
+    }, 500);
+  }
+
+  function loadDraft() {
+    const draft = localStorage.getItem('inspectdoc_ba_draft');
+    if(draft) {
+      try {
+        const data = JSON.parse(draft);
+        for(let key in data) {
+          const el = form.elements[key];
+          if(el) {
+            if (el instanceof NodeList) { el.forEach(e => { if(e.value === data[key]) e.checked = true; }); }
+            else { el.value = data[key]; }
+          }
+          const mirror = document.querySelector(`.mobile-mirror[data-target="${key}"]`);
+          if (mirror) mirror.value = data[key];
+        }
+        if(tanggalInput.value) { tanggalInput.dispatchEvent(new Event('change')); }
+      } catch(e) {}
+    }
+  }
+
+  function clearDraft() {
+    if(confirm('Apakah Anda yakin ingin menghapus draft?')) {
+      localStorage.removeItem('inspectdoc_ba_draft');
+      resetForm();
+      showToast('Draft berhasil dihapus', 'success');
+    }
+  }
+
+  function resetForm() {
+    form.reset();
+    uploadedPhotos = [];
+    renderPhotoPreviews();
+    if (cameraInput) cameraInput.value = '';
+    if (galleryInput) galleryInput.value = '';
+    ['sig-pemilik','sig-petugas1','sig-petugas2'].forEach(clearSignature);
+    document.getElementById('badge-hari').textContent = 'Hari: -';
+    document.getElementById('badge-tanggal').textContent = 'Tanggal: -';
+    document.getElementById('badge-bulan').textContent = 'Bulan: -';
+    document.getElementById('badge-tahun').textContent = 'Tahun: -';
+    document.getElementById('badge-terbilang').textContent = 'Terbilang: -';
+    document.querySelectorAll('.mobile-mirror').forEach(el => { el.value = '-'; });
+    document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.error-input').forEach(el => el.classList.remove('error-input'));
+    localStorage.removeItem('inspectdoc_ba_draft');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+
+  function showToast(msg, type = 'success') {
+    banner.textContent = msg;
+    banner.className = `banner ${type}`;
+    banner.style.display = 'block';
+    setTimeout(() => { banner.style.display = 'none'; }, 4000);
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.error-input').forEach(el => el.classList.remove('error-input'));
+    document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+    let valid = true;
+    if(!document.getElementById('tanggalInput').value) {
+      document.getElementById('tanggalInput').classList.add('error-input');
+      document.getElementById('err-tanggal').style.display = 'block';
+      valid = false;
+    }
+    if(!document.getElementById('namaPerusahaan').value && !document.getElementById('namaPic').value) {
+      document.getElementById('namaPerusahaan').classList.add('error-input');
+      document.getElementById('namaPic').classList.add('error-input');
+      document.getElementById('err-namaPerusahaan').style.display = 'block';
+      valid = false;
+    }
+    if(!document.getElementById('idLokasi').value) {
+      document.getElementById('idLokasi').classList.add('error-input');
+      document.getElementById('err-idLokasi').style.display = 'block';
+      valid = false;
+    }
+    if(!valid) {
+      showToast('Mohon lengkapi kolom yang berlogo bintang (*)', 'error');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
+
+    ['sig-pemilik','sig-petugas1','sig-petugas2'].forEach(id => {
+      const canvas = document.getElementById(id);
+      if (canvas && canvas.dataset.hasDrawn === "true") {
+        document.getElementById('in_' + id.replace('sig-','ttd')).value = getCompressedSignature(canvas);
+      }
+    });
+
+    const fd = new FormData(form);
+    const payload = {
+      hari: fd.get('hari'), tanggal: fd.get('tanggal'), bulan: fd.get('bulan'), tahun: fd.get('tahun'), terbilang: fd.get('terbilang'),
+      namaPerusahaan: fd.get('namaPerusahaan'), namaPic: fd.get('namaPic'), alamatTerdaftar: fd.get('alamatTerdaftar'),
+      alamatOperasional: fd.get('alamatOperasional'), idLokasi: fd.get('idLokasi'), kategoriLayanan: fd.get('kategoriLayanan'),
+      sektorPenggunaan: fd.get('sektorPenggunaan'), kodeReferensi: fd.get('kodeReferensi'),
+      zonaArea: fd.get('zonaArea'), kodeRuang: fd.get('kodeRuang'), kapasitasOperasional: fd.get('kapasitasOperasional'), tipeSistem: fd.get('tipeSistem'),
+      sistemUtama: [], peralatanArea: [], peralatanLainnya: [],
+      tanggalPemeliharaan: fd.get('tanggalPemeliharaan'), peralatanDirawat: fd.get('peralatanDirawat'),
+      ukurLingkungan: { T1: fd.get('ukurLingkungan_T1'), T2: fd.get('ukurLingkungan_T2'), T3: fd.get('ukurLingkungan_T3'), H1: fd.get('ukurLingkungan_H1'), H2: fd.get('ukurLingkungan_H2'), H3: fd.get('ukurLingkungan_H3') },
+      ukurSistem: { P1: fd.get('ukurSistem_P1'), P2: fd.get('ukurSistem_P2'), P3: fd.get('ukurSistem_P3'), F1: fd.get('ukurSistem_F1'), F2: fd.get('ukurSistem_F2'), F3: fd.get('ukurSistem_F3') },
+      ukurBeban: { Z1: fd.get('ukurBeban_Z1'), Z2: fd.get('ukurBeban_Z2'), Z3: fd.get('ukurBeban_Z3'), Z4: fd.get('ukurBeban_Z4') },
+      catatan: fd.get('catatan'),
+      fotos: uploadedPhotos.map(p => ({ data: p.data, name: p.name, caption: p.caption })),
+      namaPemilik: fd.get('namaPemilik'), ttdPemilik: fd.get('ttdPemilik'), lokasiDokumen: fd.get('lokasiDokumen'),
+      namaPetugas1: fd.get('namaPetugas1'), nipPetugas1: fd.get('nipPetugas1'), ttdPetugas1: fd.get('ttdPetugas1'),
+      namaPetugas2: fd.get('namaPetugas2'), nipPetugas2: fd.get('nipPetugas2'), ttdPetugas2: fd.get('ttdPetugas2')
+    };
+    for(let i=0; i<sistemUtamaItems.length; i++) { payload.sistemUtama.push({ nama: fd.get(`sistem_${i}_nama`), peralatan: fd.get(`sistem_${i}_peralatan`), kondisi: fd.get(`sistem_${i}_kondisi`), spesifikasi: fd.get(`sistem_${i}_spesifikasi`), catatan: fd.get(`sistem_${i}_catatan`) }); }
+    for(let i=0; i<peralatanAreaItems.length; i++) { payload.peralatanArea.push({ nama: fd.get(`area_${i}_nama`), peralatan: fd.get(`area_${i}_peralatan`), kondisi: fd.get(`area_${i}_kondisi`), spesifikasi: fd.get(`area_${i}_spesifikasi`), catatan: fd.get(`area_${i}_catatan`) }); }
+    for(let i=0; i<4; i++) { payload.peralatanLainnya.push({ nama: fd.get(`lainnya_${i}_nama`), peralatan: fd.get(`lainnya_${i}_peralatan`), kondisi: fd.get(`lainnya_${i}_kondisi`), spesifikasi: fd.get(`lainnya_${i}_spesifikasi`), catatan: fd.get(`lainnya_${i}_catatan`) }); }
+    pendingPayload = payload;
+    document.getElementById('modalConfirm').classList.remove('hidden');
+  });
+
+  function confirmSubmit() {
+    document.getElementById('modalConfirm').classList.add('hidden');
+    document.getElementById('modalLoading').classList.remove('hidden');
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(result) {
+          document.getElementById('modalLoading').classList.add('hidden');
+          if(result && result.success) {
+            document.getElementById('modalSuccess').classList.remove('hidden');
+            document.getElementById('modalDocLink').href = result.docUrl;
+            localStorage.removeItem('inspectdoc_ba_draft');
+            if(result.base64 && result.docName) {
+              try {
+                const byteChars = atob(result.base64);
+                const byteArr = new Uint8Array(byteChars.length);
+                for(let i=0; i<byteChars.length; i++) byteArr[i] = byteChars.charCodeAt(i);
+                const blob = new Blob([byteArr], {type: 'application/pdf'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = result.docName;
+                document.body.appendChild(a); a.click();
+                document.body.removeChild(a); URL.revokeObjectURL(url);
+              } catch(e) {}
+            }
+          } else { showToast('Terjadi kesalahan: ' + (result.error || 'Gagal'), 'error'); }
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('modalLoading').classList.add('hidden');
+          showToast('Gagal terhubung ke server: ' + err, 'error');
+        })
+        .submitForm(pendingPayload);
+    } else {
+      setTimeout(() => {
+        document.getElementById('modalLoading').classList.add('hidden');
+        document.getElementById('modalSuccess').classList.remove('hidden');
+        document.getElementById('modalDocLink').href = "#";
+        localStorage.removeItem('inspectdoc_ba_draft');
+      }, 1200);
+    }
+  }
+
+  function closeSuccessModal() { document.getElementById('modalSuccess').classList.add('hidden'); }
+
+  function openArchive() {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(url) { window.top.location.href = url + '?page=arsip'; })
+        .withFailureHandler(function() { showToast('Gagal membuka halaman arsip', 'error'); })
+        .getScriptUrl();
+    } else {
+      window.location.href = 'Arsip.html';
+    }
+  }
+
+  const sigPads = {};
+  let isSigInit = false;
+
+  function getCompressedSignature(canvas) {
+    const tmp = document.createElement('canvas');
+    tmp.width = 150; tmp.height = 50;
+    const ctx = tmp.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tmp.width, tmp.height);
+    ctx.drawImage(canvas, 0, 0, tmp.width, tmp.height);
+    return tmp.toDataURL('image/jpeg', 0.8);
+  }
+
+  function initSignatures() {
+    if(isSigInit) return;
+    isSigInit = true;
+    ['sig-pemilik','sig-petugas1','sig-petugas2'].forEach(id => {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const container = canvas.parentElement;
+      canvas.width = container.clientWidth || 300;
+      canvas.height = container.clientHeight || 120;
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.5; ctx.strokeStyle = '#0f172a';
+      let isDrawing = false, lastX = 0, lastY = 0;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+      function start(e) { if(e.cancelable) e.preventDefault(); isDrawing = true; canvas.dataset.hasDrawn = "true"; const pos = getPos(e); lastX = pos.x; lastY = pos.y; }
+      function draw(e) {
+        if (!isDrawing) return; if(e.cancelable) e.preventDefault();
+        const pos = getPos(e);
+        ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(pos.x, pos.y); ctx.stroke();
+        lastX = pos.x; lastY = pos.y;
+      }
+      function end() {
+        if(!isDrawing) return; isDrawing = false;
+        if(canvas.dataset.hasDrawn === "true") {
+          const tmp = document.createElement('canvas');
+          tmp.width = 200; tmp.height = 60;
+          const tctx = tmp.getContext('2d');
+          tctx.fillStyle = '#ffffff'; tctx.fillRect(0, 0, tmp.width, tmp.height);
+          tctx.drawImage(canvas, 0, 0, tmp.width, tmp.height);
+          document.getElementById('in_' + id.replace('sig-','ttd')).value = tmp.toDataURL('image/jpeg', 0.8);
+        }
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('mouseout', end);
+      canvas.addEventListener('touchstart', start, {passive: false});
+      canvas.addEventListener('touchmove', draw, {passive: false});
+      canvas.addEventListener('touchend', end);
+      sigPads[id] = { canvas, ctx };
+    });
+  }
+
+  function clearSignature(id) {
+    const pad = sigPads[id];
+    if(pad) { pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height); document.getElementById('in_' + id.replace('sig-','ttd')).value = ''; pad.canvas.dataset.hasDrawn = "false"; }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initTables();
+    loadDraft();
+    initSignatures();
+    initAccordionCounts();
+  });
+
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+  }
+
+  function initAccordionCounts() {
+    const map = [
+      { countId: 'count-sistem', items: sistemUtamaItems },
+      { countId: 'count-area', items: peralatanAreaItems },
+      { countId: 'count-lainnya', items: [1,2,3,4] },
+    ];
+    map.forEach(({ countId, items }) => {
+      const el = document.getElementById(countId);
+      if (el) el.textContent = items.length + ' item';
+    });
+  }
+</script>
+</body>
+</html>

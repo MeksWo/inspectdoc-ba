@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Arsip BA Inspeksi • InspectDoc Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #0d5c56;
+      --primary-light: #f0fdfa;
+      --accent: #38bdf8;
+      --accent-red: #e11d48;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .top-accent {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-red) 100%);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .page-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .page-header .inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      color: var(--primary-hover);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .back-btn:hover {
+      background: #ccfbf1;
+      transform: translateX(-2px);
+    }
+    .header-info h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .header-info p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .header-logo {
+      height: 38px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* Stats Bar (Grid 4 col / 2 col mobile) */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 162, 233, 0.08);
+      border-color: #99f6e4;
+    }
+    .stat-card .num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .toolbar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-wrap .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.2s;
+      min-height: 42px;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
+    }
+    .filter-select, .filter-input {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 130px;
+      min-height: 42px;
+    }
+    .filter-select:focus, .filter-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
+    }
+    .btn-reset {
+      padding: 9px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+      min-height: 42px;
+    }
+    .btn-reset:hover {
+      background: #fef2f2;
+      color: #ef4444;
+      border-color: #fecaca;
+    }
+
+    /* Results count */
+    .result-info {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+    .result-count-badge {
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      padding: 2px 10px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* File List */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .file-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .file-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(15,118,110,0.1);
+      transform: translateY(-1px);
+    }
+    .file-icon-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(239,68,68,0.25);
+    }
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .file-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 5px;
+    }
+    .file-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+    .meta-badge-photo {
+      background: #eff6ff;
+      color: var(--primary-hover);
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .file-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .open-btn {
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+    .open-btn:hover {
+      background: #ccfbf1;
+    }
+    .photo-btn {
+      background: #f8fafc;
+      color: #0369a1;
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+    .photo-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    /* Empty / Loading states */
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .state-icon {
+      margin-bottom: 14px;
+      color: var(--muted);
+      display: inline-flex;
+    }
+    .state-box h3 { font-size: 17px; color: #0f172a; margin-bottom: 6px; font-weight: 700; }
+    .state-box p { font-size: 13.5px; color: var(--muted); }
+    .spinner {
+      display: inline-block;
+      width: 36px; height: 36px;
+      border: 3.5px solid #e2e8f0;
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Search highlight */
+    .highlight { background: #fef08a; border-radius: 3px; padding: 0 2px; }
+
+    /* ═══════════════════════════════════════════════════
+       PHOTO GALLERY MODAL & LIGHTBOX
+       ═══════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      animation: scaleIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { transform: scale(0.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-close-modal {
+      background: #e2e8f0;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      transition: all 0.2s;
+    }
+    .btn-close-modal:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-color: var(--primary);
+    }
+    .gallery-thumb-wrap {
+      width: 100%;
+      height: 150px;
+      position: relative;
+      background: #0f172a;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s;
+    }
+    .gallery-thumb-wrap:hover .gallery-thumb {
+      transform: scale(1.04);
+    }
+    .gallery-overlay-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gallery-caption {
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .gallery-footer {
+      padding: 7px 12px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-drive-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-drive-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Lightbox Viewer */
+    .lightbox-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 20000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover {
+      background: #ef4444;
+    }
+    .lightbox-img-wrap {
+      max-width: 90vw;
+      max-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+      text-align: center;
+      max-width: 800px;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .lightbox-nav.prev { left: 16px; }
+    .lightbox-nav.next { right: 16px; }
+    .hidden { display: none !important; }
+
+    /* FOOTER WATERMARK */
+    .app-footer {
+      background: linear-gradient(180deg, #134e4a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 32px 20px 38px 20px;
+      margin-top: 42px;
+      position: relative;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 -4px 16px rgba(0, 77, 115, 0.08);
+    }
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .footer-project {
+      margin-bottom: 20px;
+    }
+    .footer-project-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ccfbf1;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .footer-project-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #5eead4;
+      letter-spacing: 0.03em;
+    }
+    .footer-divider {
+      width: 100%;
+      max-width: 440px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 auto 18px auto;
+    }
+    .footer-credit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .footer-created-by {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+    .footer-author {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    /* RESPONSIVE RULES (Mobile) */
+    @media (max-width: 680px) {
+      .page-header .inner { flex-wrap: wrap; }
+      .header-logo { display: none; }
+      .header-info h1 { font-size: 19px; }
+      
+      /* Stats 2x2 on mobile */
+      .stats-bar { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 12px 14px; }
+      .stat-card .num { font-size: 21px; }
+
+      .filter-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .search-wrap { width: 100%; min-width: unset; }
+      .filter-select, .filter-input, .btn-reset { width: 100%; min-width: unset; font-size: 15px; min-height: 44px; }
+      .search-input { font-size: 16px; min-height: 44px; }
+
+      .file-card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
+      .file-info { width: 100%; }
+      .file-name { font-size: 14px; white-space: normal; }
+      .file-actions { width: 100%; justify-content: flex-end; }
+      .open-btn, .photo-btn { flex: 1; justify-content: center; padding: 10px 12px; font-size: 13px; min-height: 42px; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-thumb-wrap { height: 120px; }
+      .lightbox-nav.prev { left: 8px; }
+      .lightbox-nav.next { right: 8px; }
+
+      .app-footer { padding: 26px 16px 32px 16px; margin-top: 32px; }
+      .footer-project-title { font-size: 11.5px; }
+      .footer-author { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+<div class="top-accent"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="inner">
+      <button class="back-btn" id="btnBack">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Kembali ke Form</span>
+      </button>
+      <div class="header-info">
+        <h1>Arsip Berita Acara Inspeksi</h1>
+        <p>Dokumen Berita Acara dan dokumentasi tersimpan</p>
+      </div>
+      <svg class="header-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="InspectDoc Logo">
+        <defs>
+          <linearGradient id="idGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0f766e"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="44" height="44" rx="12" fill="url(#idGrad)"/>
+        <path d="M15 13H29M15 20H25M15 27H21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 27.5L26.8 30.2L32 24.5" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-bar" id="statsBar" style="display:none;">
+    <div class="stat-card">
+      <div class="num" id="statTotal">-</div>
+      <div class="label">Total Dokumen</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statFoto">-</div>
+      <div class="label">Total Foto</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statBulanIni">-</div>
+      <div class="label">Bulan Ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statHariIni">-</div>
+      <div class="label">Hari Ini</div>
+    </div>
+  </div>
+
+  <!-- Filter Toolbar -->
+  <div class="toolbar" id="toolbar" style="display:none;">
+    <div class="toolbar-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+      <span>Pencarian & Filter</span>
+    </div>
+    <div class="filter-row">
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari nama klien atau lokasi...">
+      </div>
+      <select class="filter-select" id="filterHasPhoto">
+        <option value="all">Semua Dokumen</option>
+        <option value="with_photo">Hanya Ada Foto</option>
+      </select>
+      <input type="date" class="filter-input" id="filterDateFrom" title="Dari tanggal">
+      <input type="date" class="filter-input" id="filterDateTo" title="Sampai tanggal">
+      <select class="filter-select" id="sortSelect">
+        <option value="newest">Terbaru</option>
+        <option value="oldest">Terlama</option>
+        <option value="name_az">Nama A–Z</option>
+        <option value="name_za">Nama Z–A</option>
+      </select>
+      <button class="btn-reset" id="btnReset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Result info -->
+  <div class="result-info" id="resultInfo" style="display:none;">
+    <span>Menampilkan <span class="result-count-badge" id="resultCount">0</span> dokumen</span>
+    <span id="filterHint" style="font-size:12px;"></span>
+  </div>
+
+  <!-- Content area -->
+  <div id="contentArea">
+    <!-- Loading state -->
+    <div class="state-box" id="stateLoading">
+      <div class="spinner"></div>
+      <h3>Memuat Arsip</h3>
+      <p>Mengambil daftar dokumen dari Google Drive...</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL GALLERY FOTO ARSIP
+     ═══════════════════════════════════════════════════ -->
+<div id="photoModal" class="modal-overlay hidden" onclick="if(event.target===this) closePhotoModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span id="modalDocTitle">Foto Dokumentasi</span>
+      </div>
+      <button type="button" class="btn-close-modal" onclick="closePhotoModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="gallery-grid" id="modalGalleryGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     LIGHTBOX FULL SIZE VIEWER
+     ═══════════════════════════════════════════════════ -->
+<div id="lightboxOverlay" class="lightbox-overlay hidden" onclick="if(event.target===this) closeLightbox()">
+  <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button type="button" class="lightbox-nav prev" id="lightboxPrev" onclick="navigateLightbox(-1)">❮</button>
+  <div class="lightbox-img-wrap">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Foto Full Size">
+  </div>
+  <button type="button" class="lightbox-nav next" id="lightboxNext" onclick="navigateLightbox(1)">❯</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- FOOTER WATERMARK -->
+<footer class="app-footer">
+  <div class="footer-container">
+    <div class="footer-project">
+      <div class="footer-project-title">INSPECTDOC BA &bull; DIGITAL FACILITY INSPECTION &amp; ARCHIVE</div>
+      <div class="footer-project-sub">Field Audit Forms &amp; Automated PDF Generator</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-credit">
+      <div class="footer-created-by">OPEN-SOURCE PORTFOLIO PROJECT</div>
+      <div class="footer-author">Built by Apmaus &bull; github.com/MeksWo</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let allFiles = [];
+  let baseUrl = '';
+  let activeModalPhotos = [];
+  let currentLightboxIdx = 0;
+
+  // -- Navigate back to form --
+  document.getElementById('btnBack').addEventListener('click', function() {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(url) {
+          window.top.location.href = url;
+        })
+        .getScriptUrl();
+    } else {
+      window.location.href = 'Form.html';
+    }
+  });
+
+  // -- Load files on start --
+  function loadArsip() {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(url) {
+          baseUrl = url;
+        })
+        .getScriptUrl();
+
+      google.script.run
+        .withSuccessHandler(onFilesLoaded)
+        .withFailureHandler(function(err) {
+          document.getElementById('contentArea').innerHTML = `
+            <div class="state-box">
+              <div class="state-icon" style="color:#ef4444;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <h3>Gagal Memuat</h3>
+              <p>Terjadi kesalahan: ${err}</p>
+            </div>`;
+        })
+        .getArsipList();
+    } else {
+      // Demo mode for local preview
+      onFilesLoaded([
+        { 
+          id: 'demo1',
+          name: 'BA Inspeksi - PT Nusantara Logistik - 15 Agustus 2026.pdf', 
+          url: '#', 
+          date: Date.now() - 3600000, 
+          size: '142 KB',
+          photos: [
+            { id: 'p1', name: 'Rak Server Utama', thumbnailUrl: '', url: '#', caption: 'Pemeriksaan kondisi rack server dan suhu ruang kontrol' },
+            { id: 'p2', name: 'Unit Pendingin HVAC', thumbnailUrl: '', url: '#', caption: 'Inspeksi sensor aliran udara dan filter gedung A' }
+          ]
+        },
+        { 
+          id: 'demo2',
+          name: 'BA Inspeksi - Gedung Sentra Graha - 14 Agustus 2026.pdf', 
+          url: '#', 
+          date: Date.now() - 86400000, 
+          size: '138 KB',
+          photos: []
+        },
+        { 
+          id: 'demo3',
+          name: 'BA Inspeksi - Gudang Distribusi Barat - 13 Agustus 2026.pdf', 
+          url: '#', 
+          date: Date.now() - 172800000, 
+          size: '155 KB',
+          photos: [
+            { id: 'p3', name: 'Panel Kontrol Ruang A', thumbnailUrl: '', url: '#', caption: 'Audit keamanan akses RFID dan alarm deteksi' }
+          ]
+        },
+        { 
+          id: 'demo4',
+          name: 'BA Inspeksi - Klinik Medika Raya - 10 Agustus 2026.pdf', 
+          url: '#', 
+          date: Date.now() - 432000000, 
+          size: '140 KB',
+          photos: []
+        },
+        { 
+          id: 'demo5',
+          name: 'BA Inspeksi - Kampus Teknologi Terpadu - 5 Agustus 2026.pdf', 
+          url: '#', 
+          date: Date.now() - 864000000, 
+          size: '133 KB',
+          photos: []
+        },
+      ]);
+    }
+  }
+
+  function onFilesLoaded(list) {
+    allFiles = list || [];
+    updateStats(allFiles);
+    document.getElementById('statsBar').style.display = 'grid';
+    document.getElementById('toolbar').style.display = 'block';
+    document.getElementById('resultInfo').style.display = 'flex';
+    renderFiles(allFiles);
+  }
+
+  // -- Stats --
+  function updateStats(list) {
+    const now = new Date();
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+    let totalPhotos = 0;
+    list.forEach(f => {
+      if (f.photos && Array.isArray(f.photos)) totalPhotos += f.photos.length;
+    });
+
+    document.getElementById('statTotal').textContent = list.length;
+    document.getElementById('statFoto').textContent = totalPhotos;
+    document.getElementById('statHariIni').textContent = list.filter(f => f.date >= startOfDay).length;
+    document.getElementById('statBulanIni').textContent = list.filter(f => f.date >= startOfMonth).length;
+  }
+
+  // -- Render files --
+  function renderFiles(list) {
+    const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+    const content = document.getElementById('contentArea');
+
+    if (list.length === 0 && allFiles.length > 0) {
+      content.innerHTML = `
+        <div class="state-box">
+          <div class="state-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <h3>Tidak Ditemukan</h3>
+          <p>Tidak ada dokumen yang cocok dengan filter yang dipilih.</p>
+        </div>`;
+      document.getElementById('resultCount').textContent = '0';
+      document.getElementById('filterHint').textContent = 'Coba ubah kata kunci pencarian atau filter';
+      return;
+    }
+
+    if (list.length === 0) {
+      content.innerHTML = `
+        <div class="state-box">
+          <div class="state-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3>Belum Ada Arsip</h3>
+          <p>Belum ada dokumen Berita Acara yang dibuat.</p>
+        </div>`;
+      document.getElementById('resultCount').textContent = '0';
+      return;
+    }
+
+    document.getElementById('resultCount').textContent = list.length;
+    document.getElementById('filterHint').textContent = list.length < allFiles.length ? `(difilter dari ${allFiles.length} total)` : '';
+
+    const html = list.map(f => {
+      const d = new Date(f.date);
+      const dateStr = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      
+      let displayName = f.name.replace(/\.pdf$/i, '');
+      if (searchVal) {
+        const re = new RegExp(`(${searchVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        displayName = displayName.replace(re, '<mark class="highlight">$1</mark>');
+      }
+
+      const photoCount = (f.photos && Array.isArray(f.photos)) ? f.photos.length : 0;
+      const photoBadge = photoCount > 0 
+        ? `<span class="meta-item meta-badge-photo" onclick="event.stopPropagation(); openPhotoModal('${f.id}')">
+             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+             ${photoCount} Foto
+           </span>` 
+        : '';
+        
+      const photoBtn = photoCount > 0
+        ? `<button type="button" class="photo-btn" onclick="event.stopPropagation(); openPhotoModal('${f.id}')">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+             <span>Lihat Foto (${photoCount})</span>
+           </button>`
+        : '';
+
+      return `
+        <div class="file-card" onclick="window.open('${f.url}', '_blank')">
+          <div class="file-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div class="file-info">
+            <div class="file-name">${displayName}</div>
+            <div class="file-meta">
+              <span class="meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                ${dateStr}
+              </span>
+              <span class="meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                ${timeStr}
+              </span>
+              ${f.size ? `
+              <span class="meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                ${f.size}
+              </span>` : ''}
+              ${photoBadge}
+            </div>
+          </div>
+          <div class="file-actions">
+            ${photoBtn}
+            <a href="${f.url}" target="_blank" class="open-btn" onclick="event.stopPropagation()">
+              <span>Buka PDF</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>`;
+    }).join('');
+
+    content.innerHTML = `<div class="file-list">${html}</div>`;
+  }
+
+  // -- Photo Modal & Lightbox logic --
+  function openPhotoModal(fileId) {
+    const file = allFiles.find(f => f.id === fileId);
+    if (!file || !file.photos || file.photos.length === 0) return;
+
+    activeModalPhotos = file.photos;
+    const cleanDocName = file.name.replace(/\.pdf$/i, '');
+    document.getElementById('modalDocTitle').textContent = `Foto Dokumentasi (${cleanDocName})`;
+
+    const grid = document.getElementById('modalGalleryGrid');
+    grid.innerHTML = activeModalPhotos.map((p, idx) => {
+      const srcUrl = p.thumbnailUrl || p.url;
+      const captionText = p.caption || p.name || `Foto ${idx + 1}`;
+      return `
+        <div class="gallery-item">
+          <div class="gallery-thumb-wrap" onclick="openLightbox(${idx})">
+            <img src="${srcUrl}" class="gallery-thumb" alt="${captionText}" onerror="handleImageError(this, '${p.id}')">
+            <div class="gallery-overlay-btn">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              <span>Perbesar</span>
+            </div>
+          </div>
+          <div class="gallery-caption">${captionText}</div>
+          <div class="gallery-footer">
+            <a href="${p.url}" target="_blank" class="btn-drive-link">
+              <span>Buka di Drive</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('photoModal').classList.remove('hidden');
+  }
+
+  function handleImageError(imgEl, fileId) {
+    if (typeof google !== 'undefined' && google.script && google.script.run && fileId) {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.success && res.dataUrl) {
+            imgEl.src = res.dataUrl;
+          }
+        })
+        .getPhotoBase64(fileId);
+    }
+  }
+
+  function closePhotoModal() {
+    document.getElementById('photoModal').classList.add('hidden');
+  }
+
+  function openLightbox(index) {
+    if (!activeModalPhotos || !activeModalPhotos[index]) return;
+    currentLightboxIdx = index;
+    updateLightboxContent();
+    document.getElementById('lightboxOverlay').classList.remove('hidden');
+  }
+
+  function updateLightboxContent() {
+    const photo = activeModalPhotos[currentLightboxIdx];
+    if (!photo) return;
+    const imgEl = document.getElementById('lightboxImg');
+    imgEl.src = photo.thumbnailUrl || photo.url;
+    document.getElementById('lightboxCaption').textContent = photo.caption 
+      ? `(${currentLightboxIdx + 1}/${activeModalPhotos.length}) ${photo.caption}` 
+      : `Foto ${currentLightboxIdx + 1} dari ${activeModalPhotos.length}`;
+  }
+
+  function navigateLightbox(direction) {
+    if (!activeModalPhotos.length) return;
+    currentLightboxIdx = (currentLightboxIdx + direction + activeModalPhotos.length) % activeModalPhotos.length;
+    updateLightboxContent();
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightboxOverlay').classList.add('hidden');
+  }
+
+  window.addEventListener('keydown', function(e) {
+    if (document.getElementById('lightboxOverlay').classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    else if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+
+  // -- Filter logic --
+  function applyFilters() {
+    const search = document.getElementById('searchInput').value.toLowerCase().trim();
+    const photoFilter = document.getElementById('filterHasPhoto').value;
+    const dateFrom = document.getElementById('filterDateFrom').value ? new Date(document.getElementById('filterDateFrom').value).getTime() : null;
+    const dateTo = document.getElementById('filterDateTo').value ? new Date(document.getElementById('filterDateTo').value + 'T23:59:59').getTime() : null;
+    const sort = document.getElementById('sortSelect').value;
+
+    let filtered = allFiles.filter(f => {
+      if (search && !f.name.toLowerCase().includes(search)) return false;
+      if (photoFilter === 'with_photo' && (!f.photos || f.photos.length === 0)) return false;
+      if (dateFrom && f.date < dateFrom) return false;
+      if (dateTo && f.date > dateTo) return false;
+      return true;
+    });
+
+    if (sort === 'newest') filtered.sort((a, b) => b.date - a.date);
+    else if (sort === 'oldest') filtered.sort((a, b) => a.date - b.date);
+    else if (sort === 'name_az') filtered.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sort === 'name_za') filtered.sort((a, b) => b.name.localeCompare(a.name));
+
+    renderFiles(filtered);
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterHasPhoto').value = 'all';
+    document.getElementById('filterDateFrom').value = '';
+    document.getElementById('filterDateTo').value = '';
+    document.getElementById('sortSelect').value = 'newest';
+    applyFilters();
+  }
+
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+  document.getElementById('filterHasPhoto').addEventListener('change', applyFilters);
+  document.getElementById('filterDateFrom').addEventListener('change', applyFilters);
+  document.getElementById('filterDateTo').addEventListener('change', applyFilters);
+  document.getElementById('sortSelect').addEventListener('change', applyFilters);
+  document.getElementById('btnReset').addEventListener('click', resetFilters);
+
+  loadArsip();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Timestamp,Nama Klien,ID Lokasi,Kategori Layanan,Kota,Document URL,Jumlah Foto,Link Foto
+2026-12-01 09:30:00,PT Nusantara Logistik,LOC-JKT-042,Enterprise Managed Facility,Jakarta,https://drive.google.com/file/d/SAMPLE_BA_1,2,https://drive.google.com/file/d/SAMPLE_P1
+2026-12-02 14:15:00,Gedung Sentra Graha,LOC-BDG-019,Standard Facility Audit,Bandung,https://drive.google.com/file/d/SAMPLE_BA_2,0,
+2026-12-03 11:05:00,Gudang Distribusi Barat,LOC-SBY-008,Cold Storage Audit,Surabaya,https://drive.google.com/file/d/SAMPLE_BA_3,1,https://drive.google.com/file/d/SAMPLE_P2
